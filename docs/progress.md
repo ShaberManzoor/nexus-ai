@@ -62,3 +62,13 @@ Establish a reproducible Python backend foundation using FastAPI and professiona
 - Implement the application information endpoint.
 - Introduce centralized application configuration.
 - Establish a feature-branch development workflow.
+
+### Dependency Maintenance
+
+**Issue:** Starlette TestClient generated a deprecation warning when using httpx.
+
+**Resolution:** Replaced the deprecated testing dependency with httpx2.
+
+**Learning:** Transitive dependencies can introduce compatibility issues. Deprecation warnings should be investigated proactively to reduce technical debt and prevent future dependency upgrades from breaking the application.
+
+**Verification:** All automated tests and code quality checks passed after the dependency change, with warnings treated as errors.
