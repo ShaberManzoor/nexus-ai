@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_name: str = "NexusAI"
     app_version: str = "0.1.0"
-    app_desc: str = "Enterprise AI Knowledge Platform"
+    app_description: str = "Enterprise AI Knowledge Platform"
 
     environment: Literal["development", "staging", "production", "test"] = "development"
 
