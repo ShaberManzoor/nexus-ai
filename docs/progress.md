@@ -58,7 +58,87 @@ Establish a reproducible Python backend foundation using FastAPI and professiona
 
 ### Next Steps
 
-- Complete automated endpoint testing.
-- Implement the application information endpoint.
 - Introduce centralized application configuration.
+- Implement a versioned application information endpoint.
 - Establish a feature-branch development workflow.
+- Prepare the foundation for database integration.
+
+### Dependency Maintenance
+
+**Issue:** Starlette TestClient generated a deprecation warning when using httpx.
+
+**Resolution:** Replaced the deprecated testing dependency with httpx2.
+
+**Learning:** Transitive dependencies can introduce compatibility issues. Deprecation warnings should be investigated proactively to reduce technical debt and prevent future dependency upgrades from breaking the application.
+
+**Verification:** All automated tests and code quality checks passed after the dependency change, with warnings treated as errors.
+
+
+## Day 2 — Centralized Configuration and API Versioning
+
+### Objective
+
+Introduce validated application configuration, dependency injection, isolated application initialization and versioned API contracts.
+
+### Implementation
+
+- Introduced Pydantic Settings for centralized configuration.
+- Added environment variable and dotenv support.
+- Implemented the application factory pattern.
+- Stored validated configuration in application state.
+- Created a reusable configuration dependency provider.
+- Implemented the GET /api/v1/info endpoint.
+- Introduced a typed Pydantic response model.
+- Added configuration and API tests.
+
+### Technical Decisions
+
+| Decision                         | Reason                                                   |
+| -------------------------------- | -------------------------------------------------------- |
+| Pydantic Settings                | Typed and validated external configuration               |
+| Application factory              | Isolated application instances and improved testability  |
+| Environment variable prefix      | Avoid naming collisions                                  |
+| Application-scoped configuration | Reuse validated settings without repeated initialization |
+| Dependency injection             | Reduce coupling and improve testability                  |
+| URL-based API versioning         | Support evolving API contracts                           |
+| Pydantic response model          | Establish an explicit response contract                  |
+
+### Concepts Learned
+
+- Environment variables and configuration precedence
+- Fail-fast validation
+- Application factory pattern
+- Dependency injection
+- Python Literal, Annotated and union types
+- Static type casting
+- Test isolation using monkeypatch
+- API versioning and backward compatibility
+
+### Verification
+
+- [x] Environment configuration loads correctly
+- [x] Invalid configuration is rejected
+- [x] Application factory tests pass
+- [x] Existing health endpoint works
+- [x] Versioned information endpoint works
+- [x] Pytest passes without warnings
+- [x] Ruff and mypy checks pass
+- [x] Local secrets are excluded from Git
+
+### Bugs Encountered
+
+**Issue:** Application information endpoint test failed.
+
+**Root cause:** Compared response.json method reference
+with a dictionary instead of calling response.json().
+
+**Resolution:** Invoked the method to retrieve parsed JSON.
+
+**Learning:** Python methods are callable objects.
+Referencing a method does not execute it.
+
+### Next Steps
+
+- Introduce application lifecycle management.
+- Design our document management domain.
+- Prepare PostgreSQL integration.
