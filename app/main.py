@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from app.api.health import router as health_router
 from app.api.info import router as info_router
 from app.core.config import Settings
+from app.core.lifespan import lifespan
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -13,6 +14,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=config.app_version,
         description=config.app_description,
         debug=config.debug,
+        lifespan=lifespan,
     )
 
     application.state.settings = config
