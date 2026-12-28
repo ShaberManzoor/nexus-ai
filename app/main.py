@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.health import router as health_router
+from app.api.info import router as info_router
 from app.core.config import Settings
 
 
@@ -17,6 +18,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.state.settings = config
 
     application.include_router(health_router)
+    application.include_router(info_router, prefix="/api/v1")
 
     return application
 
